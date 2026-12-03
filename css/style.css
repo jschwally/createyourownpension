@@ -3156,3 +3156,4 @@ footer h3 {
   .schedule-cta-media .gap-photo { max-width: 100%; }
 }
 .origin-callout .origin-cta { margin-top: 1.25rem; }
+@media (min-width: 861px) { .origin-teaser { text-align: left; margin-left: 0; } }
