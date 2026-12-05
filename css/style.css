@@ -3214,3 +3214,4 @@ footer h3 {
   .proof-income { font-size: 20px; }
 }
 .proof-subhead { font-size: clamp(18px, 1.8vw, 22px); font-weight: 500; color: var(--slate); margin: 0.75rem auto 0; }
+#schedule .reason-list li { font-size: 18px; }
