@@ -3215,3 +3215,10 @@ footer h3 {
 }
 .proof-subhead { font-size: clamp(18px, 1.8vw, 22px); font-weight: 500; color: var(--slate); margin: 0.75rem auto 0; }
 #schedule .reason-list li { font-size: 18px; }
+@media (min-width: 861px) {
+  .origin-split { grid-template-columns: 1fr 1.5fr; gap: 2.5rem; align-items: center; }
+  .origin-split .section-split-media img.origin-headshot { max-width: none; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; }
+}
+@media (max-width: 860px) {
+  .origin-split .section-split-media img.origin-headshot { max-width: 100%; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; }
+}
