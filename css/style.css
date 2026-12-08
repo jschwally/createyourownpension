@@ -3222,3 +3222,15 @@ footer h3 {
 @media (max-width: 860px) {
   .origin-split .section-split-media img.origin-headshot { max-width: 100%; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; }
 }
+
+/* The Process: photo transition banners */
+.bridge-banner--photo { padding: 2.5rem 1.5rem; text-align: left; }
+.bridge-photo-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 3rem; }
+.bridge-banner--photo-right .bridge-photo-inner { flex-direction: row-reverse; }
+.bridge-photo { display: block; flex: 0 1 340px; width: 340px; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+.bridge-banner--photo h2 { flex: 1 1 360px; margin: 0; max-width: none; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.2; text-wrap: balance; }
+@media (max-width: 760px) {
+  .bridge-photo-inner,
+  .bridge-banner--photo-right .bridge-photo-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .bridge-banner--photo h2 { flex: none; }
+}
