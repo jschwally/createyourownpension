@@ -197,15 +197,17 @@ function cyopIsSchedulePage(pathname) {
   return pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") === "schedule";
 }
 
-// Schedule: one shared handler for every link to the booking page, whatever
-// its label, so new CTAs are covered automatically. Not fired from the
+// ScheduleClick (custom event): one shared handler for every link to the
+// booking page, whatever its label, so new CTAs are covered automatically.
+// It records a click toward the booking page, not a booking; the standard
+// "Schedule" event is reserved for confirmed bookings. Not fired from the
 // booking page itself (its own nav/footer self-links).
 document.addEventListener("click", function (e) {
   var link = e.target.closest ? e.target.closest("a[href]") : null;
   if (!link || link.origin !== window.location.origin) return;
   if (!cyopIsSchedulePage(link.pathname)) return;
   if (cyopIsSchedulePage(window.location.pathname)) return;
-  cyopTrack("track", "Schedule");
+  cyopTrack("trackCustom", "ScheduleClick");
 });
 
 // Calculator started (ViewContent): once per page load, the first time any
