@@ -1,7 +1,11 @@
-// Pension Primer e-book card on the home page. Slides in after the visitor
-// scrolls 35% of the page. Closing hides it for this visit (sessionStorage);
-// getting the book hides it for good (localStorage). The form posts to the
-// "Pension Primer Download" Google Form through a hidden iframe.
+// Pension Primer e-book form, used in two places:
+// - Home page pop-up card (#ppCard): slides in after the visitor scrolls 35%
+//   of the page. Closing hides it for this visit (sessionStorage); getting
+//   the book hides it for good (localStorage).
+// - pension-primer.html (#ppCard with class pp-inline): the form sits in the
+//   page and always shows, with no scroll trigger and no close button.
+// Both post to the "Pension Primer Download" Google Form through a hidden
+// iframe. Field names are that form's entry IDs; keep them in sync.
 (function () {
   var card = document.getElementById('ppCard');
   if (!card) return;
@@ -15,30 +19,33 @@
 
   function get(store, key) { try { return window[store].getItem(key) === '1'; } catch (e) { return false; } }
   function set(store, key) { try { window[store].setItem(key, '1'); } catch (e) {} }
-  if (get('localStorage', 'cyop_primer_got') || get('sessionStorage', 'cyop_primer_closed')) return;
 
-  function show() {
-    window.removeEventListener('scroll', onScroll);
-    card.classList.add('pp-hidden');
-    card.hidden = false;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.remove('pp-hidden'); }); });
+  if (!card.classList.contains('pp-inline')) {
+    if (get('localStorage', 'cyop_primer_got') || get('sessionStorage', 'cyop_primer_closed')) return;
+
+    var show = function () {
+      window.removeEventListener('scroll', onScroll);
+      card.classList.add('pp-hidden');
+      card.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.remove('pp-hidden'); }); });
+    };
+    var onScroll = function () {
+      var room = document.documentElement.scrollHeight - window.innerHeight;
+      if (room <= 0 || window.scrollY / room >= 0.35) show();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    document.getElementById('ppClose').addEventListener('click', function () {
+      set('sessionStorage', 'cyop_primer_closed');
+      card.hidden = true;
+    });
+
+    document.getElementById('ppOpen').addEventListener('click', function () {
+      document.getElementById('ppTeaser').hidden = true;
+      form.hidden = false;
+      document.getElementById('pp-name').focus();
+    });
   }
-  function onScroll() {
-    var room = document.documentElement.scrollHeight - window.innerHeight;
-    if (room <= 0 || window.scrollY / room >= 0.35) show();
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  document.getElementById('ppClose').addEventListener('click', function () {
-    set('sessionStorage', 'cyop_primer_closed');
-    card.hidden = true;
-  });
-
-  document.getElementById('ppOpen').addEventListener('click', function () {
-    document.getElementById('ppTeaser').hidden = true;
-    form.hidden = false;
-    document.getElementById('pp-name').focus();
-  });
 
   // Phone is optional, but if given it needs 10 to 15 digits.
   function checkPhone() {

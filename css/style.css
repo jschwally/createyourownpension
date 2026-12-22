@@ -3280,3 +3280,38 @@ footer h3 {
   .pp-cover { width: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .pp-card { transition: none; } }
+
+/* ----- Pension Primer download page (pension-primer.html) ----- */
+.pp-page { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; grid-template-areas: "book form" "inside form"; column-gap: 3rem; align-items: start; }
+.pp-page-book { grid-area: book; }
+.pp-page-book::after { content: ""; display: block; clear: both; }
+.pp-page-inside { grid-area: inside; }
+.pp-page > .pp-card { grid-area: form; }
+.pp-page-cover { width: 200px; height: auto; float: left; margin: 0 1.75rem 1rem 0; border-radius: 6px; box-shadow: 0 10px 24px rgba(11, 39, 71, 0.22); }
+.pp-page-lead { font-size: 18px; line-height: 1.6; color: var(--navy); font-weight: 500; margin: 0 0 1.25rem; }
+.pp-page-h2 { font-family: var(--font-heading); color: var(--navy); font-size: 24px; margin: 1.5rem 0 0.75rem; }
+.pp-page-list { margin: 0; padding-left: 1.4rem; color: var(--charcoal); font-size: 16px; line-height: 1.55; }
+.pp-page-list li { margin-bottom: 0.45rem; }
+.pp-page-list li::marker { color: var(--gold-dark); font-weight: 700; }
+.pp-card.pp-inline { width: auto; max-height: none; overflow: visible; transform: none; opacity: 1; transition: none; padding: 1.5rem 1.6rem; position: sticky; top: calc(var(--nav-height) + 1.5rem); }
+.pp-inline .pp-title { font-size: 24px; padding-right: 0; }
+@media (max-width: 800px) {
+  .pp-page { grid-template-columns: 1fr; grid-template-areas: "book" "form" "inside"; row-gap: 1.5rem; }
+  .pp-page-cover { width: 140px; margin-right: 1.25rem; }
+  .pp-card.pp-inline { position: static; }
+}
+
+/* ----- Pension Primer banner (resources.html) ----- */
+.pp-banner { display: flex; align-items: center; gap: 1.5rem; max-width: 1200px; margin: 0 auto 3rem; background: var(--white); border-left: 5px solid var(--gold); border-radius: 10px; box-shadow: 0 6px 20px rgba(11, 39, 71, 0.10); padding: 1.25rem 1.5rem; }
+.pp-banner img { width: 84px; height: auto; border-radius: 4px; box-shadow: 0 4px 10px rgba(11, 39, 71, 0.2); flex-shrink: 0; }
+.pp-banner-text { flex: 1; }
+.pp-banner-text .pp-eyebrow { margin-bottom: 0.2rem; }
+.pp-banner-text h2 { font-family: var(--font-heading); color: var(--navy); font-size: 22px; margin: 0 0 0.3rem; }
+.pp-banner-text p { margin: 0; color: var(--slate); font-size: 15px; line-height: 1.5; }
+.pp-banner .btn { white-space: nowrap; }
+@media (max-width: 700px) {
+  .pp-banner { flex-wrap: wrap; }
+  .pp-banner img { width: 64px; }
+  .pp-banner-text { flex-basis: calc(100% - 64px - 1.5rem); }
+  .pp-banner .btn { width: 100%; text-align: center; }
+}
