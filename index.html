@@ -222,6 +222,45 @@
       </div>
     </section>
 
+  <!-- Pension Primer e-book offer. Slides in after scrolling; see js/primer-card.js.
+       Field names are the "Pension Primer Download" Google Form's entry IDs;
+       keep them in sync if that form's questions change. -->
+  <aside id="ppCard" class="pp-card" aria-label="Free e-book offer" hidden>
+    <button type="button" class="pp-close" id="ppClose" aria-label="Close e-book offer">&times;</button>
+    <div class="pp-teaser" id="ppTeaser">
+      <img src="images/pension-primer-cover.webp" width="120" height="155" alt="Cover of the Pension Primer e-book" class="pp-cover">
+      <div>
+        <p class="pp-eyebrow">Free E-Book</p>
+        <p class="pp-title">Pension Primer</p>
+        <p class="pp-text">How to turn your savings into a paycheck for life, in plain English.</p>
+        <button type="button" class="btn btn-primary pp-btn" id="ppOpen">Get the Book</button>
+      </div>
+    </div>
+    <form id="ppForm" class="contact-form pp-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfzyQ8Nt3SVwkaJTjlz_lc5ky_nxm9D_ZJtmACGhXzsgl3CcA/formResponse" method="POST" target="pp_iframe" novalidate hidden>
+      <p class="pp-title">Get Pension Primer</p>
+      <div class="form-group">
+        <label for="pp-name">Name</label>
+        <input type="text" id="pp-name" name="entry.982740218" autocomplete="name" required>
+      </div>
+      <div class="form-group">
+        <label for="pp-email">Email</label>
+        <input type="email" id="pp-email" name="entry.1609915261" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label for="pp-phone">Phone <span class="pp-optional">(optional)</span></label>
+        <input type="tel" id="pp-phone" name="entry.280866639" autocomplete="tel" inputmode="tel">
+      </div>
+      <p id="ppError" class="pp-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary pp-btn" id="ppSubmit">Send Me the Book</button>
+      <p class="pp-fine">A licensed insurance agent may contact you. <a href="legal.html#privacy">Privacy Policy</a></p>
+    </form>
+    <div class="pp-done" id="ppDone" hidden>
+      <p class="pp-title">Thank you!</p>
+      <p class="pp-text">Your book is downloading. If it doesn't start, <a href="downloads/pension-primer.pdf" target="_blank" rel="noopener">open it here</a>.</p>
+      <p class="pp-text">Questions after reading? <a href="schedule.html">Schedule A Call</a></p>
+    </div>
+    <iframe name="pp_iframe" id="ppIframe" title="Form submission" tabindex="-1" aria-hidden="true" style="display:none"></iframe>
+  </aside>
   </main>
 
   <footer>
@@ -253,5 +292,6 @@
   </footer>
 
   <script src="js/script.js"></script>
+  <script src="js/primer-card.js"></script>
 </body>
 </html>
