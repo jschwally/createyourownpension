@@ -74,7 +74,7 @@
     pending = false;
     clearTimeout(timer);
     set('localStorage', 'cyop_primer_got');
-    if (typeof cyopTrack === 'function') cyopTrack('track', 'Lead');
+    if (typeof cyopTrack === 'function') cyopTrack('trackCustom', 'PrimerDownload');
     form.hidden = true;
     document.getElementById('ppDone').hidden = false;
     var a = document.createElement('a');
