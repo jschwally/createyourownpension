@@ -68,26 +68,26 @@
         <h2 style="font-family: var(--font-heading); color: var(--navy); font-size: clamp(20px, 3vw, 28px);">Access the Tool</h2>
         <p style="color: var(--slate); font-size: 16px; line-height: 1.7; margin-top: 1rem; margin-bottom: 2rem;">Enter your information below for free access to the Retirement Paycheck Estimator. No obligation. We may follow up to see if you have any questions.</p>
         <p style="color: var(--slate); font-size: 13px; margin-bottom: 1rem;">If you came here from the detailed calculator, submitting this form links your numbers to your contact details, so we can speak directly to them on your call.</p>
-        <!-- Built-in gate form. Posts to the "Tool Access Request" Google Form
-             through the hidden iframe below; the inline script at the end of
+        <!-- Built-in gate form. Posts to the estimator's Google Form, owned by
+             admin@createyourownpension.org, through the hidden iframe below; the inline script at the end of
              this page validates, submits and unlocks. Field names are that
              form's entry IDs; keep them in sync if the form's questions change. -->
-        <form id="estGateForm" class="contact-form est-gate-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdE-1BrIUwN2nw_zocL58haiXUwgwxRw9je-6d9UqIuyROIGQ/formResponse" method="POST" target="est_gate_iframe" novalidate>
+        <form id="estGateForm" class="contact-form est-gate-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdTTMHa0lYlv_6T_EfbgTA-0T0l95pzHdtJkKvD7X8dEo_gZg/formResponse" method="POST" target="est_gate_iframe" novalidate>
           <p class="est-gate-required-note"><span class="est-gate-required" aria-hidden="true">*</span> Required</p>
           <div class="form-group">
             <label for="est-gate-name">Name <span class="est-gate-required" aria-hidden="true">*</span></label>
-            <input type="text" id="est-gate-name" name="entry.1336506643" autocomplete="name" required>
+            <input type="text" id="est-gate-name" name="entry.1348605911" autocomplete="name" required>
           </div>
           <div class="form-group">
             <label for="est-gate-email">Email <span class="est-gate-required" aria-hidden="true">*</span></label>
-            <input type="email" id="est-gate-email" name="entry.2056517907" autocomplete="email" required>
+            <input type="email" id="est-gate-email" name="entry.779504117" autocomplete="email" required>
           </div>
           <div class="form-group">
             <label for="est-gate-phone">Phone <span class="est-gate-required" aria-hidden="true">*</span></label>
-            <input type="tel" id="est-gate-phone" name="entry.2146313719" autocomplete="tel" inputmode="tel" required>
+            <input type="tel" id="est-gate-phone" name="entry.1333378655" autocomplete="tel" inputmode="tel" required>
           </div>
-          <input type="hidden" name="entry.1550005308" value="Paycheck Estimator">
-          <input type="hidden" id="est-gate-session" name="entry.363577213" value="">
+          <input type="hidden" name="entry.644764320" value="Paycheck Estimator">
+          <input type="hidden" id="est-gate-session" name="entry.814328998" value="">
           <p id="est-gate-error" class="est-gate-error" role="alert" hidden></p>
           <button type="submit" class="btn btn-primary" id="est-gate-submit">Get Free Access</button>
         </form>
