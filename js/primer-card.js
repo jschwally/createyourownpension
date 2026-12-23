@@ -1,5 +1,5 @@
 // Pension Primer e-book form, used in two places:
-// - Home page pop-up card (#ppCard): slides in after the visitor scrolls 35%
+// - Home page pop-up card (#ppCard): slides in after the visitor scrolls 30%
 //   of the page. Closing hides it for this visit (sessionStorage); getting
 //   the book hides it for good (localStorage).
 // - pension-primer.html (#ppCard with class pp-inline): the form sits in the
@@ -31,7 +31,7 @@
     };
     var onScroll = function () {
       var room = document.documentElement.scrollHeight - window.innerHeight;
-      if (room <= 0 || window.scrollY / room >= 0.35) show();
+      if (room <= 0 || window.scrollY / room >= 0.30) show();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
